@@ -63,33 +63,21 @@ Built with **Next.js**, **Supabase (PostgreSQL)**, and a fully dynamic RBAC + en
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- Node.js 18+
-- [Supabase CLI](https://supabase.com/docs/guides/cli)
-- A Google Cloud project with Drive API OAuth credentials
+### Local development
 
-### Setup
+Use Node.js 22, pnpm, Docker, and the Supabase CLI. Run the following in a fresh checkout with Docker running.
 
-```bash
-# Install dependencies
-npm install
-
-# Start the local Supabase stack
+```sh
+git clone https://github.com/Mount1ssir/ComptaCloud.git
+cd ComptaCloud
+pnpm install --frozen-lockfile
 supabase start
-
-# Apply all database migrations
-supabase db reset
-
-# Configure environment variables
-cp .env.example .env.local
-# Fill in: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY,
-# SUPABASE_SERVICE_ROLE_KEY, GOOGLE_DRIVE_CLIENT_ID, GOOGLE_DRIVE_CLIENT_SECRET
-
-# Run the development server
-npm run dev
+supabase status
 ```
 
-The app will be available at `http://localhost:3000`.
+Create `.env.local`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the local Supabase output and set `NEXT_PUBLIC_SITE_URL=http://localhost:3000`. Keep privileged keys server-side. The migration history lives in `supabase/migrations/`.
+
+Run `pnpm dev` and open http://localhost:3000. To exercise the Google Drive integration, enable the Drive API in your Google Cloud development project, register `http://localhost:3000/api/drive/callback` as an OAuth redirect URI, and configure `GOOGLE_DRIVE_CLIENT_ID`, `GOOGLE_DRIVE_CLIENT_SECRET`, and a private `DRIVE_TOKEN_ENCRYPTION_KEY` on the server.
 
 ---
 
@@ -124,14 +112,6 @@ This project is under active development. Notable current gaps are tracked in th
 
 ---
 
-I used those sources for the interface : 
-- https://reui.io/components/icon-stack
+## UI references
 
-
--https://ui.shadcn.com/create?pointer=true&rtl=true
-
-
--https://efferd.com/blocks/auth
-
-Install the @efferd/auth-5 block into this project.
-
+[ReUI](https://reui.io/components/icon-stack) · [shadcn/ui](https://ui.shadcn.com/create) · [Efferd](https://efferd.com/blocks/auth)
